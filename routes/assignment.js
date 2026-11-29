@@ -26,7 +26,7 @@ router.get('/', async (req, res, next) => {
 // GET operation 
 router.get('/add', async(req,res,next)=>{
     try {
-        res.render('assignment/list',{
+        res.render('Assignment/add',{
             title:'Add assignment'
         });
     }
@@ -39,7 +39,18 @@ router.get('/add', async(req,res,next)=>{
 
 });
 // POST operation 
-router.post('/add', async(req,res,next)=>{});
+router.post('/add', async (req, res, next) => {
+    try {
+        // The four fields we expect from the form
+        let newAssignment = new Assignment({
+            title: req.body.title,
+            course: req.body.course,
+            dueDate: req.body.dueDate,
+            status: req.body.status
+        });
+        await newAssignment.save();
+        res.redirect('/assignments');   // go back to the list
+    }
 
 // Update operation 
 // GET operation 
