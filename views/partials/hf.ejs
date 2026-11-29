@@ -1,0 +1,39 @@
+<!--Header-->
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= title %></title>
+    <link rel='stylesheet' href='/content/app.css' />
+    <link rel='stylesheet' href='/bootstrap/dist/css/bootstrap.min.css' />
+    <link rel='stylesheet' href='/@fortawesome/fontawesome/css/all.min.css' />
+    <script src="bootstrap/dist/js/bootstrap.min.js"></script> 
+  </head>
+</html>
+
+<!--Navbar-->
+<nav class="navbar navbar-expand-md navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="/">InDueTime</a>
+
+        <!-- Hamburger button that appears on small screens -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Links; ms-auto pushes them to the right -->
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="/assignments">Assignments</a></li>
+                <li class="nav-item"><a class="nav-link" href="/assignments/add">Add assignment</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!--Footer-->
+
+<nav class="navbar fixed-bottom navbar-dark bg-dark">
+    <h6 class="navbar-brand">Copyright 2026. All rights reserved</h6>
+</nav>
+<script src="/script/app.js"></script>
