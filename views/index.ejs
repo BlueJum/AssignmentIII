@@ -1,3 +1,13 @@
 <%- include partials/hf.ejs %>
-    <h1><%= title %></h1>
-    <p>Welcome to <%= title %></p>
+
+<main class="container">
+    <!-- Jumbotron-style welcome box (Bootstrap utility classes) -->
+    <div class="p-5 my-5 bg-light border rounded-3 text-center">
+        <h1 class="display-4 fw-bold">InDueTime</h1>
+        <p class="lead my-4">
+            Keep track of every assignment deadline in one place.
+            Add your work, watch the due dates, and update your status as you go.
+        </p>
+        <a href="/assignments" class="btn btn-primary btn-lg me-2">View assignments</a>
+        <a href="/assignments/add" class="btn btn-outline-dark btn-lg">Add assignment</a>
+    </div>
