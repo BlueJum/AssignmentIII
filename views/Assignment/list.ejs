@@ -10,11 +10,11 @@
                 <a href="/assignments/add" class="btn btn-primary">Add assignment</a>
             </div>
 
-            <!-- Shows the message from the route's catch block if the database failed -->
+            <!-- if the database failed -->
             <% if (typeof error !== 'undefined') { %>
                 <div class="alert alert-danger"><%= error %></div>
             <% } %>
-
+            <!-- Empty table/database-->
             <% if (Assignmentlist.length === 0) { %>
                 <div class="alert alert-info">No assignments yet.</div>
             <% } else { %>
@@ -35,7 +35,6 @@
                             <!-- One row per assignment -->
                             <% for(let count=0;count<Assignmentlist.length;count++) { %>
                                 <%
-                                    // Pick a badge colour from the status
                                     let status = Assignmentlist[count].status;
                                     let colour = 'secondary';
                                     if (status === 'In Progress') colour = 'primary';
