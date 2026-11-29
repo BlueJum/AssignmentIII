@@ -1,0 +1,61 @@
+<%- include ../partials/hf.ejs %>
+
+<main class="container my-5">
+    <div class="row">
+        <div class="offset-md-3 col-md-6">
+
+            <!-- Card gives the form a border, rounded corners and a shadow -->
+            <div class="card shadow">
+                <div class="card-header bg-dark text-white">
+                    <h1 class="h4 mb-0"><%= title %></h1>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <!-- Shows the message if saving failed -->
+                    <% if (typeof error !== 'undefined') { %>
+                        <div class="alert alert-danger"><%= error %></div>
+                    <% } %>
+
+                    <!-- Sends the form data to POST -->
+                    <form method="POST" action="/assignments/add">
+
+                        <!-- form-floating puts the label inside the box and slides it slightly up when you type -->
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control" id="title" name="title" placeholder="Title" required>
+                            <label for="title">Title</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control" id="course" name="course" placeholder="Course" required>
+                            <label for="course">Course (e.g. INFR3120)</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <input type="date" class="form-control" id="dueDate" name="dueDate" placeholder="Due date" required>
+                            <label for="dueDate">Due date</label>
+                        </div>
+
+                        <div class="form-floating mb-4">
+                            <select class="form-select" id="status" name="status">
+                                <option>To Do</option>
+                                <option>In Progress</option>
+                                <option>Submitted</option>
+                                <option>Graded</option>
+                            </select>
+                            <label for="status">Status</label>
+                        </div>
+
+                        <!-- d-grid means vertical button positions, gap-2 puts space between them -->
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">Add assignment</button>
+                            <a href="/assignments" class="btn btn-outline-secondary">Cancel</a>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</main>

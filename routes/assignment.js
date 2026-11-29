@@ -4,7 +4,7 @@ let router = express.Router();
 // connect my router with my model
 let Assignment = require('../models/assignment');
 
-// Read operation: GET /assignments
+// Read operation
 router.get('/', async (req, res, next) => {
     try {
         // find() gets every document; sort({dueDate: 1}) puts the soonest deadline first
@@ -49,7 +49,7 @@ router.post('/add', async (req, res, next) => {
             status: req.body.status
         });
         await newAssignment.save();
-        res.redirect('/assignments');   // go back to the list
+        res.redirect('/assignments');   // Go back to the list
     }
     catch (err) {
         console.error(err);
