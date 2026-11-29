@@ -51,6 +51,13 @@ router.post('/add', async (req, res, next) => {
         await newAssignment.save();
         res.redirect('/assignments');   // go back to the list
     }
+    catch (err) {
+        console.error(err);
+        res.render('Assignment/list', {
+            error: 'Error on server'
+        })
+    }
+});
 
 // Update operation 
 // GET operation 
@@ -60,4 +67,5 @@ router.post('/edit/:id', async(req,res,next)=>{});
 
 // Delete operation 
 router.get('/delete/:id', async(req,res,next)=>{});
-module.exports = router;
+
+module.exports = router
