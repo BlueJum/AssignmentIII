@@ -3,6 +3,7 @@ let router = express.Router();
 
 // connect my router with my model
 let Assignment = require('../models/assignment');
+const assignment = require('../models/assignment');
 
 // Read operation
 router.get('/', async (req, res, next) => {
@@ -42,20 +43,21 @@ router.get('/add', async(req,res,next)=>{
 router.post('/add', async (req, res, next) => {
     try {
         // The four fields we expect from the form
-        let newAssignment = new Assignment({
+        let newAssignment = Assignment({
             title: req.body.title,
             course: req.body.course,
             dueDate: req.body.dueDate,
             status: req.body.status
         });
-        await newAssignment.save();
-        res.redirect('/assignments');   // Go back to the list
+        assignment.create(newAssignment).then(()=>{
+            res.redirect('/assignments')   // Go back to the list
+            });
     }
     catch (err) {
         console.error(err);
         res.render('Assignment/list', {
             error: 'Error on server'
-        })
+        });
     }
 });
 
