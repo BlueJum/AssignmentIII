@@ -4,13 +4,12 @@
     <div class="row">
         <div class="offset-md-1 col-md-10">
 
-            <!-- Page heading with the add button on the right -->
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <h1 class="mb-0"><%= title %></h1>
                 <a href="/assignments/add" class="btn btn-primary">Add assignment</a>
             </div>
 
-            <!-- if the database failed -->
+            <!-- If the database failed -->
             <% if (typeof error !== 'undefined') { %>
                 <div class="alert alert-danger"><%= error %></div>
             <% } %>

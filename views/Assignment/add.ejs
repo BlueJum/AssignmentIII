@@ -20,7 +20,7 @@
                     <!-- Sends the form data to POST -->
                     <form method="POST" action="/assignments/add">
 
-                        <!-- form-floating puts the label inside the box and slides it slightly up when you type -->
+                        <!-- form-floating puts the label inside the box and slides it slightly up when typing -->
                         <div class="form-floating mb-3">
                             <input type="text" class="form-control" id="title" name="title" placeholder="Title" required>
                             <label for="title">Title</label>
@@ -36,6 +36,7 @@
                             <label for="dueDate">Due date</label>
                         </div>
 
+                        <!-- Dropdown selector -->
                         <div class="form-floating mb-4">
                             <select class="form-select" id="status" name="status">
                                 <option>To Do</option>
@@ -46,12 +47,11 @@
                             <label for="status">Status</label>
                         </div>
 
-                        <!-- d-grid means vertical button positions, gap-2 puts space between them -->
+                        <!-- d-grid makes vertical button positions, gap-2 puts space between them -->
                         <div class="d-grid gap-2">
                             <button type="submit" class="btn btn-primary btn-lg">Add assignment</button>
                             <a href="/assignments" class="btn btn-outline-secondary">Cancel</a>
                         </div>
-
                     </form>
                 </div>
             </div>

@@ -10,7 +10,7 @@ let assignmentRouter = require('../routes/assignment');
 
 let app = express();
 
-// Importing mongoose
+/* Importing mongoose */
 const mongoose = require('mongoose');
 let DB = require('./db');
 mongoose.connect(DB.URI);
@@ -20,7 +20,7 @@ mongoDB.once('open',()=>{
   console.log('Connected to your local database')
 })
 
-// view engine setup
+/* view engine setup */
 app.set('views', path.join(__dirname, '../views'));
 app.set('view engine', 'ejs');
 
@@ -36,12 +36,12 @@ app.use('/assignments', assignmentRouter);
 app.use('/users', usersRouter);
 
 
-// catch 404 and forward to error handler
+/* catch 404 and forward to error handler */
 app.use(function(req, res, next) {
   next(createError(404));
 });
 
-// error handler
+/* error handler */
 app.use(function(err, req, res, next) {
   // set locals, only providing error in development
   res.locals.message = err.message;

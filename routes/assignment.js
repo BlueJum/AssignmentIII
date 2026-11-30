@@ -1,7 +1,7 @@
 let express = require('express');
 let router = express.Router();
 
-// connect my router with my model
+// Connect my router with my model
 let Assignment = require('../models/assignment');
 const assignment = require('../models/assignment');
 
