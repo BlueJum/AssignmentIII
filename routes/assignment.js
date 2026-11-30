@@ -102,6 +102,20 @@ router.post('/edit/:id', async(req,res,next)=>{
     }
 });
 // Delete operation 
-router.get('/delete/:id', async(req,res,next)=>{});
+router.get('/delete/:id', async(req,res,next)=>{
+    try{
+        let id = req.params.id;
+        Assignment.deleteOne({_id:id}).then(()=>{
+            res.redirect('/assignments')
+        })
+    }
+    catch(err)
+    {
+        console.error(err);
+        res.render('Assignment/list',{
+            error:'Error on server'
+        })
+    }
+});
 
 module.exports = router
