@@ -1,13 +1,53 @@
 <%- include partials/hf.ejs %>
 
-<main class="container">
-    <!-- Welcome box -->
-    <div class="p-5 my-5 bg-light border rounded-3 text-center">
-        <h1 class="display-4 fw-bold">InDueTime</h1>
-        <p class="lead my-4">
-            Keep track of every assignment deadline in one place.
-            Add your work, watch the due dates, and update your status as you go.
+<section class="bg-dark text-white text-center py-5">
+    <div class="container py-4">
+        <h1 class="display-3 fw-bold">InDueTime</h1>
+        <p class="lead col-md-8 mx-auto my-4">
+            Never miss a deadline again.
         </p>
+
+        <!-- The four statuses, same as the badges used on the assignments page -->
+        <div class="mb-4">
+            <span class="badge bg-secondary fs-6 me-1">To Do</span>
+            <span class="badge bg-primary fs-6 me-1">In Progress</span>
+            <span class="badge bg-warning text-dark fs-6 me-1">Submitted</span>
+            <span class="badge bg-success fs-6">Graded</span>
+        </div>
+
         <a href="/assignments" class="btn btn-primary btn-lg me-2">View assignments</a>
-        <a href="/assignments/add" class="btn btn-outline-dark btn-lg">Add assignment</a>
+        <a href="/assignments/add" class="btn btn-outline-light btn-lg">Add assignment</a>
     </div>
+</section>
+
+<main class="container my-5">
+    <h2 class="text-center mb-4">How it works</h2>
+
+    <!-- Three cards; the coloured top border matches the badge colours -->
+    <div class="row text-center">
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm border-0 border-top border-4 border-primary">
+                <div class="card-body p-4">
+                    <h3 class="h5 card-title">Add</h3>
+                    <p class="card-text text-muted">Enter the title, course and due date of each assignment.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm border-0 border-top border-4 border-warning">
+                <div class="card-body p-4">
+                    <h3 class="h5 card-title">Track</h3>
+                    <p class="card-text text-muted">See every assignment in one list with a colour-coded status.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm border-0 border-top border-4 border-success">
+                <div class="card-body p-4">
+                    <h3 class="h5 card-title">Update</h3>
+                    <p class="card-text text-muted">Edit the details or delete an assignment.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
