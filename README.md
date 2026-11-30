@@ -25,5 +25,5 @@ Each assignment is one document in MongoDB with these fields:
 
 ## Credits and sources
 
--The project structure, `server.js`, `app.js`, `config/db.js`, and the starting model and route layout come from the INFR3120 class project (professor's lecture code). I modified them for InDueTime.
+-All edited codes were written based on documents and recorded lectures of the web and scripting programming course taught by professor. Ahmed Munieb Sheikh.
 - **Bootstrap 5** (https://getbootstrap.com): layout, navbar, table, forms, cards and badges.
