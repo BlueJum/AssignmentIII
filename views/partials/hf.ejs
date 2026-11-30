@@ -5,8 +5,8 @@
     <title><%= title %></title>
     <link rel='stylesheet' href='/content/app.css' />
     <link rel='stylesheet' href='/bootstrap/dist/css/bootstrap.min.css' />
-    <link rel='stylesheet' href='/@fortawesome/fontawesome/css/all.min.css' />
-    <script src="bootstrap/dist/js/bootstrap.min.js"></script> 
+    <link rel='stylesheet' href='/@fortawesome/fontawesome-free/css/all.min.css' />
+    <script src="/bootstrap/dist/js/bootstrap.min.js"></script> 
   </head>
 </html>
 
@@ -25,7 +25,16 @@
             <ul class="navbar-nav ms-auto">
                 <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
                 <li class="nav-item"><a class="nav-link" href="/assignments">Assignments</a></li>
-                <li class="nav-item"><a class="nav-link" href="/assignments/add">Add assignment</a></li>
+
+                <% if (displayName) { %>
+                    <!-- Logged in: Add link, the user's name, and Log out -->
+                    <li class="nav-item"><a class="nav-link" href="/assignments/add">Add assignment</a></li>
+                    <li class="nav-item"><span class="navbar-text mx-2">Hi, <%= displayName %></span></li>
+                    <li class="nav-item"><a class="nav-link" href="/logout">Log out</a></li>
+                <% } else { %>
+                    <!-- Logged out: only the Log in link -->
+                    <li class="nav-item"><a class="nav-link" href="/login">Log in</a></li>
+                <% } %>
             </ul>
         </div>
     </div>

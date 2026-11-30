@@ -1,8 +1,21 @@
 let express = require('express');
 let router = express.Router();
+let mongoose = require('mongoose');
+const passport = require('passport');
+let DB = require('../config/db');
+let assignment = require('../models/assignment');
+let userModel = require('../models/user');
+let User = userModel.User;
 
 // Connect my router with my model
 let Assignment = require('../models/assignment');
+function requireAuth(req,res,next){
+    if(!req.isAuthenticated()){
+        return res.redirect('/login');
+    }
+    next();
+}
+
 
 // Read operation
 router.get('/', async (req, res, next) => {
@@ -24,7 +37,7 @@ router.get('/', async (req, res, next) => {
 
 // Create/Add operation 
 // GET operation 
-router.get('/add', async(req,res,next)=>{
+router.get('/add', requireAuth, async(req,res,next)=>{
     try {
         res.render('Assignment/add',{
             title:'Add assignment'
@@ -39,7 +52,7 @@ router.get('/add', async(req,res,next)=>{
 
 });
 // POST operation 
-router.post('/add', async (req, res, next) => {
+router.post('/add', requireAuth, async (req, res, next) => {
     try {
         // The four fields we expect from the form
         let newAssignment = Assignment({
@@ -61,7 +74,7 @@ router.post('/add', async (req, res, next) => {
 
 // Update operation 
 // GET operation 
-router.get('/edit/:id', async(req,res,next)=>{
+router.get('/edit/:id', requireAuth, async(req,res,next)=>{
     try{
         const id = req.params.id;
         const editObj = await Assignment.findById(id);
@@ -78,7 +91,7 @@ router.get('/edit/:id', async(req,res,next)=>{
     }
 });
 // POST operation 
-router.post('/edit/:id', async(req,res,next)=>{    
+router.post('/edit/:id', requireAuth, async(req,res,next)=>{    
     try {
         let id = req.params.id;
         let updateObj = Assignment({
@@ -101,7 +114,7 @@ router.post('/edit/:id', async(req,res,next)=>{
     }
 });
 // Delete operation 
-router.get('/delete/:id', async(req,res,next)=>{
+router.get('/delete/:id', requireAuth, async(req,res,next)=>{
     try{
         let id = req.params.id;
         Assignment.deleteOne({_id:id}).then(()=>{

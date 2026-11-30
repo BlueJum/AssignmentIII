@@ -6,7 +6,9 @@
 
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <h1 class="mb-0"><%= title %></h1>
-                <a href="/assignments/add" class="btn btn-primary">Add assignment</a>
+                <% if(typeof displayName == 'string' && displayName) { %>
+                    <a href="/assignments/add" class="btn btn-primary">Add assignment</a>
+                    <% } %>
             </div>
 
             <!-- If the database failed -->
@@ -28,7 +30,9 @@
                                 <th>Course</th>
                                 <th>Due date</th>
                                 <th class="text-center">Status</th>
+                                <% if(typeof displayName == 'string' && displayName) { %>
                                 <th class="text-center">Actions</th>
+                                <% } %>
                             </tr>
                         </thead>
                         <tbody>
@@ -48,11 +52,13 @@
                                     <td class="text-center">
                                         <span class="badge bg-<%= colour %>"><%= status %></span>
                                     </td>
+                                    <% if(typeof displayName == 'string' && displayName) { %>
                                     <td class="text-center">
                                         <a href="/assignments/edit/<%= Assignmentlist[count]._id %>" class="btn btn-sm btn-outline-primary">Edit</a>
                                         <!-- onclick shows the browser's confirm box -->
                                         <a href="/assignments/delete/<%= Assignmentlist[count]._id %>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Are you sure you want to delete this assignment?')">Delete</a>
                                     </td>
+                                    <% } %>
                                 </tr>
                             <% } %>
                         </tbody>
@@ -60,7 +66,6 @@
                 </div>
             </div>
             <% } %>
-
         </div>
     </div>
 </main>
