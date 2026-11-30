@@ -51,7 +51,8 @@
                                     </td>
                                     <td class="text-center">
                                         <a href="/assignments/edit/<%= Assignmentlist[count]._id %>" class="btn btn-sm btn-outline-primary">Edit</a>
-                                        <a href="/assignments/edit/<%= Assignmentlist[count]._id %>" class="btn btn-sm btn-outline-danger">Delete</a> 
+                                        <!-- onclick shows the browser's confirm box -->
+                                        <a href="/assignments/delete/<%= Assignmentlist[count]._id %>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Are you sure you want to delete this assignment?')">Delete</a>
                                     </td>
                                 </tr>
                             <% } %>
