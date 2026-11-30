@@ -29,6 +29,7 @@
                                 <th>Course</th>
                                 <th>Due date</th>
                                 <th class="text-center">Status</th>
+                                <th class="text-center">Actions</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -47,6 +48,10 @@
                                     <td><%= Assignmentlist[count].dueDate.toLocaleDateString('en-CA', { timeZone: 'UTC' }) %></td>
                                     <td class="text-center">
                                         <span class="badge bg-<%= colour %>"><%= status %></span>
+                                    </td>
+                                    <td class="text-center">
+                                        <a href="/assignments/edit/<%= Assignmentlist[count]._id %>" class="btn btn-sm btn-outline-primary">Edit</a>
+                                        <a href="/assignments/edit/<%= Assignmentlist[count]._id %>" class="btn btn-sm btn-outline-danger">Delete</a> 
                                     </td>
                                 </tr>
                             <% } %>

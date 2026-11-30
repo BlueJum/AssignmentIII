@@ -44,10 +44,10 @@ router.post('/add', async (req, res, next) => {
     try {
         // The four fields we expect from the form
         let newAssignment = Assignment({
-            title: req.body.title,
-            course: req.body.course,
-            dueDate: req.body.dueDate,
-            status: req.body.status
+            "title": req.body.title,
+            "course": req.body.course,
+            "dueDate": req.body.dueDate,
+            "status": req.body.status
         });
         assignment.create(newAssignment).then(()=>{
             res.redirect('/assignments')   // Go back to the list
@@ -63,10 +63,44 @@ router.post('/add', async (req, res, next) => {
 
 // Update operation 
 // GET operation 
-router.get('/edit/:id', async(req,res,next)=>{});
+router.get('/edit/:id', async(req,res,next)=>{
+    try{
+        const id = req.params.id;
+        const editObj = await Assignment.findById(id);
+        res.render('Assignment/edit',{
+            title:'Edit Assignment',
+            Assignment: editObj
+        })
+    }
+    catch(err){
+        console.error(err);
+        next(err);
+    }
+});
 // POST operation 
-router.post('/edit/:id', async(req,res,next)=>{});
+router.post('/edit/:id', async(req,res,next)=>{    
+    try {
+        // The five fields we expect from the form
+        let id = req.params.id;
+        let updateObj = Assignment({
+            "_id":id,
+            "title": req.body.title,
+            "course": req.body.course,
+            "dueDate": req.body.dueDate,
+            "status": req.body.status
+        })
+        await Assignment.findByIdAndUpdate(id,updateObj).then(()=>{
+        res.redirect('/assignments')
+        })
+    }
 
+    catch (err) {
+        console.error(err);
+        res.render('Assignment/list', {
+            error: 'Error on server'
+        });
+    }
+});
 // Delete operation 
 router.get('/delete/:id', async(req,res,next)=>{});
 
