@@ -3,7 +3,6 @@ let router = express.Router();
 
 // Connect my router with my model
 let Assignment = require('../models/assignment');
-const assignment = require('../models/assignment');
 
 // Read operation
 router.get('/', async (req, res, next) => {
@@ -49,9 +48,8 @@ router.post('/add', async (req, res, next) => {
             "dueDate": req.body.dueDate,
             "status": req.body.status
         });
-        assignment.create(newAssignment).then(()=>{
-            res.redirect('/assignments')   // Go back to the list
-            });
+        await Assignment.create(newAssignment);
+        res.redirect('/assignments')   // Goes back to the list
     }
     catch (err) {
         console.error(err);
@@ -72,15 +70,16 @@ router.get('/edit/:id', async(req,res,next)=>{
             Assignment: editObj
         })
     }
-    catch(err){
+    catch (err) {
         console.error(err);
-        next(err);
+        res.render('Assignment/list', {
+            error: 'Error on server'
+        });
     }
 });
 // POST operation 
 router.post('/edit/:id', async(req,res,next)=>{    
     try {
-        // The five fields we expect from the form
         let id = req.params.id;
         let updateObj = Assignment({
             "_id":id,

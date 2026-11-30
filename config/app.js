@@ -17,7 +17,7 @@ mongoose.connect(DB.URI);
 let mongoDB = mongoose.connection;
 mongoDB.on('error',console.error.bind(console,'Connection Error'));
 mongoDB.once('open',()=>{
-  console.log('Connected to your local database')
+  console.log('Connected to MongoDB')
 })
 
 /* view engine setup */
@@ -51,5 +51,9 @@ app.use(function(err, req, res, next) {
   res.status(err.status || 500);
   res.render('error',{title:'Error'});
 });
+
+mongoDB.once('open',()=>{
+  console.log('Connected to', mongoDB.host, 'database:', mongoDB.name)
+})
 
 module.exports = app;
